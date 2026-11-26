@@ -5,6 +5,7 @@ export interface GalleryImage {
 }
 
 export const galleryImages: GalleryImage[] = [
+  { file: '/images/previews/Brands_dpi_schedule.png', alt: 'Sepang FRJ' },
   { file: '/images/previews/sepang_open_tyreanalysis_spinlock.webp', alt: 'Sepang FRJ' },
   { file: '/images/previews/portimao_offtrack_dtpen.webp', alt: 'Portimao Silhouette' },
   { file: '/images/previews/background_opacity_cockpit_closed.webp', alt: 'RR Raceway P1' },
