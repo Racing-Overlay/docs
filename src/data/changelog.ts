@@ -8,6 +8,31 @@ export interface ChangelogEntry {
 // Ordered list, newest entry has to be on top
 export const changelog: ChangelogEntry[] = [
   {
+    version: '4.1.2', label: '4.1.2', pro: false,
+    sections: [
+      { heading: '', items: [
+        '<strong>ranked schedule</strong><br>- new design, more info, made the widget free' +
+          '<br>- Pro-features: notifications for and # of ranked signups' +
+          '<br>- added settings for the new schedule functions (general tab)',
+        '<strong>tireanalysis</strong><br>added optimal pressure recommendations',
+        '<strong>hotkeys</strong><br>- layout cycling (Ctrl+Shift+L/K) works outside edit mode' +
+          '<br>so you can switch layouts while driving',
+        '<strong>settings menu</strong><br>- added automatic scaling and manual setting (general tab)' +
+          '<br>- improved scroll, you can drag window content now' +
+          '<br>- added -/+ buttons to sliders' +
+          '<br>- added class colour pins, so your favourite class always gets the same colour',
+        '<strong>edit mode</strong><br>- added widget snap option (menu bar)' +
+          '<br>- changed mouse grab from centered to where you click' +
+          '<br>- added widget nudging with keyboard arrow keys' +
+          '<br>- reduced resize sensitivity for higher resolutions',
+        'incidents: improved detection and accounting',
+        'improved fuel and lap estimations',
+        'fixed a critical VR bug, thanks to pixelcowboy for reporting and debugging',
+        'various improvements and fixes',
+      ]},
+    ],
+  },
+  {
     version: '4.0.0', label: '4.0.0', pro: false,
     sections: [
       { heading: '', items: [

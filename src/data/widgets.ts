@@ -126,7 +126,7 @@ export const widgets: Widget[] = [
     '<span class="tag-pro">Pro</span> toggle delta reference in settings menu:<br>session best or personal best',
   ]},
   { id: 'notifications', name: 'Notifications', preview: '/images/widgets/notifications.png', bullets: [
-    'system messages regarding the hud and your inputs',
+    'system messages regarding the hud, your inputs and ranked signups',
   ]},
   { id: 'pedals', name: 'Pedals', video: '/images/widgets/pedals.mp4', preview: '/images/widgets/pedals.png', bullets: [
     'left to right: clutch, brake, throttle',
@@ -188,7 +188,7 @@ export const widgets: Widget[] = [
   { id: 'rpm', name: 'RPM', video: '/images/widgets/rpm.mp4', preview: '/images/widgets/rpm.png', bullets: [
     'rpm bar with colour code for critical revolutions',
   ]},
-  { id: 'schedule', name: 'Ranked Schedule', pro: true, video: '/images/widgets/schedule.mp4', preview: '/images/widgets/schedule.png', bullets: [
+  { id: 'schedule', name: 'Ranked Schedule', preview: '/images/widgets/schedule_v2.gif', bullets: [
     'next 4 ranked mp sprint races<br>green = f2p combo',
     'next ranked mp feature race',
     'next ranked mp weekly race',
