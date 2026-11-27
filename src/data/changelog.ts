@@ -11,25 +11,33 @@ export const changelog: ChangelogEntry[] = [
     version: '4.1.2', label: '4.1.2', pro: false,
     sections: [
       { heading: '', items: [
-        '<strong>ranked schedule</strong><br>- new design, more info, made the widget free' +
+        '<strong>ranked schedule</strong>' +
+          '<br>- new design, more info, made the widget free' +
           '<br>- Pro-features: notifications for and # of ranked signups' +
           '<br>- added settings for the new schedule functions (general tab)',
-        '<strong>tireanalysis</strong><br>added optimal pressure recommendations',
-        '<strong>brake bias</strong><br>- added mini widget for brake bias<br>- disabled by default',
-        '<strong>hotkeys</strong><br>- layout cycling (Ctrl+Shift+L/K) works outside edit mode' +
+        '<strong>tireanalysis</strong>' +
+          '<br>- added optimal pressure recommendations' +
+          '<br>- added temp strips',
+        '<strong>brake bias</strong>' +
+          '<br>- added mini widget for brake bias<br>- disabled by default',
+        '<strong>hotkeys</strong>' +
+          '<br>- layout cycling (Ctrl+Shift+L/K) works outside edit mode' +
           '<br>so you can switch layouts while driving',
-        '<strong>settings menu</strong><br>- added automatic scaling and manual setting (general tab)' +
+        '<strong>settings menu</strong>' +
+          '<br>- added automatic scaling and manual setting (general tab)' +
           '<br>- improved scroll, you can drag window content now' +
           '<br>- added -/+ buttons to sliders' +
           '<br>- added class colour pins, so your favourite class always gets the same colour',
-        '<strong>edit mode</strong><br>- added widget snap option (menu bar)' +
+        '<strong>edit mode</strong>' +
+          '<br>- added widget snap option (menu bar)' +
           '<br>- changed mouse grab from centered to where you click' +
           '<br>- added widget nudging with keyboard arrow keys' +
           '<br>- reduced resize sensitivity for higher resolutions',
-        'incidents: improved detection and accounting',
-        'improved fuel and lap estimations',
-        'fixed a critical VR bug, thanks to pixelcowboy for reporting and debugging',
-        'various improvements and fixes',
+        '<strong>various</strong>' +
+          '<br>- improved incident detection and accounting' +
+          '<br>- improved fuel and lap estimations' +
+          '<br>- fixed a critical VR bug, thanks to pixelcowboy for reporting and debugging' +
+          '<br>- various improvements and fixes',
       ]},
     ],
   },
