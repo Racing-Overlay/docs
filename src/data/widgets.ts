@@ -35,6 +35,10 @@ export const widgets: Widget[] = [
     '<strong>TC:</strong> current traction control setting',
     'text optional, units: °C or °F',
   ]},
+  { id: 'brake-bias', name: 'Brake Bias', preview: '/images/widgets/brake_bias.png', bullets: [
+    'just the current brake bias for free placement',
+    'disabled by default',
+  ]},
   { id: 'cheat-sheet', name: 'Cheat Sheet', tallPreview: true, video: '/images/widgets/cheat_sheet.webm', preview: '/images/widgets/current_lap.png', bullets: [
     'put cheatsheet.txt in <code>Documents/My Games/RRO</code>',
     'page toggle hotkey: Ctrl+Shift+W',

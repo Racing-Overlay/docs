@@ -15,6 +15,7 @@ export const changelog: ChangelogEntry[] = [
           '<br>- Pro-features: notifications for and # of ranked signups' +
           '<br>- added settings for the new schedule functions (general tab)',
         '<strong>tireanalysis</strong><br>added optimal pressure recommendations',
+        '<strong>brake bias</strong><br>- added mini widget for brake bias<br>- disabled by default',
         '<strong>hotkeys</strong><br>- layout cycling (Ctrl+Shift+L/K) works outside edit mode' +
           '<br>so you can switch layouts while driving',
         '<strong>settings menu</strong><br>- added automatic scaling and manual setting (general tab)' +
