@@ -56,7 +56,7 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
 <template>
   <AppBackground />
   <nav>
-    <span class="nav-brand">Racing Overlay</span>
+    <span class="nav-brand" style="letter-spacing: 0.001rem;">Racing Overlay</span>
     <button class="nav-burger" @click="menuOpen = !menuOpen" :class="{ open: menuOpen }" aria-label="Menu">
       <span /><span /><span />
     </button>

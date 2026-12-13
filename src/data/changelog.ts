@@ -17,6 +17,8 @@ export const changelog: ChangelogEntry[] = [
         '<strong>position bar</strong> <span class="tag-pro">Pro</span>' +
           '<br>- added a relative position bar' +
           '<br>- gap to and other info about drivers directly ahead of and behind you',
+        '<strong>VR</strong>' +
+          '<br>- improved curved hud rendering',
         '<strong>ranked schedule</strong>' +
           '<br>- improved reliability',
         '<strong>analysis group</strong>' +
