@@ -1,3 +1,3 @@
-# RRO-DOCS
+# Racing-Overlay-DOCS
 
-documentation for RRO
+documentation for Racing Overlay

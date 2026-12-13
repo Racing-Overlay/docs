@@ -62,9 +62,9 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
     </button>
     <div class="nav-links" :class="{ open: menuOpen }" @click="menuOpen = false">
       <a href="#usage">Usage</a>
+      <a href="#linux">Linux</a>
       <a href="#settings">Settings</a>
       <a href="#widgets">Widgets</a>
-      <a href="#linux">Linux</a>
       <a href="#changelog">Changelog</a>
       <a href="#hotkeys">Hotkeys</a>
       <a href="#abbreviations">Abbreviations</a>
@@ -136,6 +136,18 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
         <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">S</kbd>
         again
       </p>
+    </section>
+
+    <!-- Linux -->
+    <section id="linux" class="section">
+      <h2 class="section-title">Linux</h2>
+        <p>- start RaceRoom once with Proton (DXVK mode, the default), then close it</p>
+        <p>- run the installer inside the game's prefix: <code>protontricks-launch --appid 211500 RRO_&lt;version&gt;_setup.exe</code></p>
+        <p>- leave the Linux option ticked; if setup can't find the game, pick the folder with RRRE64.exe (steamapps/common/raceroom racing experience/Game/x64, Linux paths are under drive Z:)</p>
+        <p>- start RaceRoom from Steam as usual, the overlay loads with the game (desktop shortcuts are Windows-only)</p>
+        <p>- prefer launch options? untick the Linux option and use <code>WINEDLLOVERRIDES="winevulkan=n,b" %command%</code></p>
+        <p>- turn the overlay off for one session: <code>WINEDLLOVERRIDES="winevulkan=b" %command%</code></p>
+        <p>- VR is currently not supported under Linux</p>
     </section>
 
     <!-- Settings -->
@@ -229,18 +241,6 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
           <div v-else class="widget-preview-empty">no preview available</div>
         </div>
       </div>
-    </section>
-
-    <!-- Linux -->
-    <section id="linux" class="section">
-      <h2 class="section-title">Linux</h2>
-        <p>- start RaceRoom once with Proton (DXVK mode, the default), then close it</p>
-        <p>- run the installer inside the game's prefix: <code>protontricks-launch --appid 211500 RRO_&lt;version&gt;_setup.exe</code></p>
-        <p>- leave the Linux option ticked; if setup can't find the game, pick the folder with RRRE64.exe (steamapps/common/raceroom racing experience/Game/x64, Linux paths are under drive Z:)</p>
-        <p>- start RaceRoom from Steam as usual, the overlay loads with the game (desktop shortcuts are Windows-only)</p>
-        <p>- prefer launch options? untick the Linux option and use <code>WINEDLLOVERRIDES="winevulkan=n,b" %command%</code></p>
-        <p>- turn the overlay off for one session: <code>WINEDLLOVERRIDES="winevulkan=b" %command%</code></p>
-        <p>- VR is currently not supported under Linux</p>
     </section>
 
     <!-- Changelog -->
