@@ -8,7 +8,29 @@ export interface ChangelogEntry {
 // Ordered list, newest entry has to be on top
 export const changelog: ChangelogEntry[] = [
   {
-    version: '4.1.2', label: '4.1.2', pro: false,
+    version: '5.0.0', label: '5.0.0', pro: false,
+    sections: [
+      { heading: '', items: [
+        '<strong>Linux</strong>' +
+          '<br>- added Linux support' +
+          '<br>- see <a href="#linux">Linux section</a> or readme file for install guide',
+        '<strong>position bar</strong> <span class="tag-pro">Pro</span>' +
+          '<br>- added a relative position bar' +
+          '<br>- gap to and other info about drivers directly ahead of and behind you',
+        '<strong>ranked schedule</strong>' +
+          '<br>- improved reliability',
+        '<strong>analysis group</strong>' +
+          '<br>- added resizing for multipage widget',
+        '<strong>settings menu</strong>' +
+          '<br>- added a master volume slider',
+        '<strong>various</strong>' +
+          '<br>- prepared for upcoming content releases' +
+          '<br>- various improvements and optimisations',
+      ]},
+    ],
+  },
+  {
+    version: '4.2.0', label: '4.2.0', pro: false,
     sections: [
       { heading: '', items: [
         '<strong>ranked schedule</strong>' +

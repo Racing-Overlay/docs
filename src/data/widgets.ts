@@ -160,6 +160,11 @@ export const widgets: Widget[] = [
     'shows pit speed limit on pit request',
     'disappears once mandatory stop served',
   ]},
+  { id: 'position-bar', name: 'Position Bar', pro: true, preview: '/images/widgets/positionbar.png', bullets: [
+    'gap to and other info about drivers directly ahead of and behind you',
+    'optional layout for relative table',
+    'disabled by default, enable in settings menu - racing tab',
+  ]},
   { id: 'proximity', name: 'Proximity Bars', pro: true, video: '/images/widgets/proximity.webm', preview: '/images/widgets/proximity.png', bullets: [
     'bars at the left, right and bottom edges of the virtual mirror',
     'colour intensity increases the closer a car is on that side',

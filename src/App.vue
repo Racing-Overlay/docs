@@ -56,7 +56,7 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
 <template>
   <AppBackground />
   <nav>
-    <span class="nav-brand">RRO</span>
+    <span class="nav-brand">Racing Overlay</span>
     <button class="nav-burger" @click="menuOpen = !menuOpen" :class="{ open: menuOpen }" aria-label="Menu">
       <span /><span /><span />
     </button>
@@ -64,6 +64,7 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
       <a href="#usage">Usage</a>
       <a href="#settings">Settings</a>
       <a href="#widgets">Widgets</a>
+      <a href="#linux">Linux</a>
       <a href="#changelog">Changelog</a>
       <a href="#hotkeys">Hotkeys</a>
       <a href="#abbreviations">Abbreviations</a>
@@ -78,7 +79,7 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
   <div class="page">
     <!-- Hero -->
     <section class="hero">
-      <h1 style="letter-spacing: 0.001rem;">Raceroom Racing Overlay</h1>
+      <!-- <h1 style="letter-spacing: 0.001rem;">Racing Overlay</h1> -->
       <p class="tagline">Raceroom companion hud, adding in-depth data and live analysis</p>
       <p class="tagline">ultimate performance, highly customisable</p>
     </section>
@@ -230,6 +231,18 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
       </div>
     </section>
 
+    <!-- Linux -->
+    <section id="linux" class="section">
+      <h2 class="section-title">Linux</h2>
+        <p>- start RaceRoom once with Proton (DXVK mode, the default), then close it</p>
+        <p>- run the installer inside the game's prefix: <code>protontricks-launch --appid 211500 RRO_&lt;version&gt;_setup.exe</code></p>
+        <p>- leave the Linux option ticked; if setup can't find the game, pick the folder with RRRE64.exe (steamapps/common/raceroom racing experience/Game/x64, Linux paths are under drive Z:)</p>
+        <p>- start RaceRoom from Steam as usual, the overlay loads with the game (desktop shortcuts are Windows-only)</p>
+        <p>- prefer launch options? untick the Linux option and use <code>WINEDLLOVERRIDES="winevulkan=n,b" %command%</code></p>
+        <p>- turn the overlay off for one session: <code>WINEDLLOVERRIDES="winevulkan=b" %command%</code></p>
+        <p>- VR is currently not supported under Linux</p>
+    </section>
+
     <!-- Changelog -->
     <section id="changelog" class="section">
       <h2 class="section-title">Changelog</h2>
@@ -268,23 +281,24 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
         <div class="hotkey-row"><kbd>Ctrl+Shift+T</kbd><span>toggle hud on/off</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+K/L</kbd><span>switch to previous / next layout</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+G</kbd><span>flip analysis group page</span></div>
+        <div class="hotkey-row"><kbd>Ctrl+Shift+P</kbd><span>re-centre VR panel</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+W</kbd><span>flip cheat sheet page</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+O</kbd><span>cycle global background opacity</span></div>
         <div class="hotkey-row"><kbd>O + Left-Click</kbd><span>change single widget opacity</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+X</kbd><span>reset all widgets</span></div>
         <div class="hotkey-row"><kbd>X + Left-Click</kbd><span>reset single widget</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+Left-Click</kbd><span>disable a widget</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+R</kbd><span>restart the overlay</span></div>
+        <div class="hotkey-row"><kbd>Ctrl+Shift+R</kbd><span>reload the overlay</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+M</kbd><span>toggle edit mode (alternative)</span></div>
         <!-- <div class="hotkey-row"><kbd>Ctrl+Shift+H</kbd><span>backup toggle for edit mode</span></div> -->
       </div>
-      <p style="margin-top:1rem; color: var(--text-muted); font-size:0.88rem;">
+      <!-- <p style="margin-top:1rem; color: var(--text-muted); font-size:0.88rem;">
         Tip: assign Raceroom keybind <em>"move & resize hud elements"</em> to
         <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">M</kbd>
         and <em>"reset hud elements"</em> to
         <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">X</kbd>
         for quickest access
-      </p>
+      </p> -->
     </section>
 
     <!-- Abbreviations -->
