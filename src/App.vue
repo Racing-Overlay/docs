@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import AppBackground from './components/AppBackground.vue'
-import { widgets } from './data/widgets'
+import { widgets, widgetCategories } from './data/widgets'
 import { changelog } from './data/changelog'
 import PreviewGallery from './components/PreviewGallery.vue'
 import VideoGallery from './components/VideoGallery.vue'
+import WhyRro from './components/WhyRro.vue'
+import FeatureShowcase from './components/FeatureShowcase.vue'
+import KeyCombo from './components/KeyCombo.vue'
+import { hotkeyGroups } from './data/hotkeys'
 
 // Widget linkage and defaulting
 const widgetSection = ref<HTMLElement | null>(null)
@@ -50,6 +54,10 @@ const activeVersionId = ref(changelog[0]!.version)
 const activeEntry = computed(() => changelog.find(e => e.version === activeVersionId.value)!)
 
 const activeWidget = computed(() => widgets.find(w => w.id === activeWidgetId.value)!)
+const widgetGroups = widgetCategories.map(c => ({
+  ...c,
+  items: widgets.filter(w => w.category === c.id).sort((a, b) => a.name.localeCompare(b.name)),
+}))
 const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu')!)
 </script>
 
@@ -61,6 +69,8 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
       <span /><span /><span />
     </button>
     <div class="nav-links" :class="{ open: menuOpen }" @click="menuOpen = false">
+      <a href="#why">Why RRO</a>
+      <a href="#features">Features</a>
       <a href="#usage">Usage</a>
       <a href="#linux">Linux</a>
       <a href="#settings">Settings</a>
@@ -90,31 +100,11 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
     <!-- Preview Videos -->
     <VideoGallery />
 
-    <!-- Features -->
-    <section id="features" class="section">
-      <h2 class="section-title">Compatibility</h2>
-      <p>supreme performance, zero latency</p>
-      <p>lower footprint than any other hud (including in-game)</p>
-      <p>VR support (DXVK only)</p>
-      <p>works on ultrawide, triple screen, fullscreen</p>
-      <p>highly accurate, runs at your game fps</p>
-      <p>per-widget metric-imperial choice</p>
-      <p>unlimited custom layouts</p>
-      <p>variable fonts</p>
-    </section>
+    <!-- Why RRO: rendering, VR, compatibility -->
+    <WhyRro />
 
-    <!-- tracking -->
-    <section id="tracking" class="section">
-      <h2 class="section-title">Unique Features</h2>
-      <p>Records all-time best lap and sector times, feeds delta and fuel calculator</p>
-      <p>Live rating gain/loss prediction and break even position in ranked races</p>
-      <p>Optimal tyre pressure recommendation</p>
-      <p>Upcoming ranked races schedule, including signups and notification</p>
-      <p>gpu performance incl. the game's fps, frametime and more, reduce extra overlays</p>
-      <p>Integrate your Twitch chat, reduce extra overlays</p>
-      <p>accurate tire spin/lock and slip angle display</p>
-      <p>fuel calculator, suspension analysis, input graph and many more..</p>
-    </section>
+    <!-- Unique features -->
+    <FeatureShowcase @select="id => selectWidget(id, true)" />
 
     <!-- Usage -->
     <section id="usage" class="section">
@@ -122,23 +112,11 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
       <p>- launch RRO with one of its desktop shortcuts, dxvk preferred</p>
       <p>- start a race session, go to track</p>
       <p>
-        - press
-        <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">Ctrl</kbd>
-        +
-        <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">Shift</kbd>
-        +
-        <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">S</kbd>
-        to open the settings menu
+        - press <KeyCombo :keys="['Ctrl', 'Shift', 'S']" /> to open the settings menu
       </p>
       <p>- to move widgets, click the "edit mode" checkbox, move widgets with left-click, change size with right-click</p>
       <p>
-        - to close settings menu, press
-        <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">Ctrl</kbd>
-        +
-        <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">Shift</kbd>
-        +
-        <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">S</kbd>
-        again
+        - to close settings menu, press <KeyCombo :keys="['Ctrl', 'Shift', 'S']" /> again
       </p>
     </section>
 
@@ -159,13 +137,7 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
       <h2 class="section-title">Settings menu</h2>
 
         <p style="margin-bottom:1rem; color: var(--text-muted); font-size:0.88rem;">
-          Press
-          <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">Ctrl</kbd>
-          +
-          <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">Shift</kbd>
-          +
-          <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">S</kbd>
-          to open the settings menu
+          Press <KeyCombo :keys="['Ctrl', 'Shift', 'S']" /> to open the settings menu
         </p>
 
         <!-- Single card for settings menu -->
@@ -204,15 +176,21 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
     <section id="widgets" class="section" ref="widgetSection">
       <h2 class="section-title">Widgets</h2>
 
-    <!-- Pill index -->
-    <div class="widget-index">
-      <button
-        v-for="w in widgets"
-        :key="w.id"
-        class="widget-pill"
-        :class="{ active: activeWidgetId === w.id, pro: w.pro }"
-        @click="selectWidget(w.id)"
-        >{{ w.name }}</button>
+      <!-- Pill index, grouped like the settings menu tabs -->
+      <div class="widget-index-groups">
+        <div v-for="g in widgetGroups" :key="g.id" class="widget-index-group">
+          <span class="widget-index-label">{{ g.label }} <span class="widget-index-count">{{ g.items.length }}</span></span>
+          <div class="widget-index">
+            <button
+              v-for="w in g.items"
+              :key="w.id"
+              type="button"
+              class="widget-pill"
+              :class="{ active: activeWidgetId === w.id, pro: w.pro }"
+              @click="selectWidget(w.id)"
+            >{{ w.name }}</button>
+          </div>
+        </div>
       </div>
 
       <!-- Single active card -->
@@ -280,32 +258,19 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
     <!-- Hotkeys -->
     <section id="hotkeys" class="section">
       <h2 class="section-title">Hotkeys</h2>
-      <div class="hotkeys-grid">
-        <div class="hotkey-row"><kbd>Ctrl+Shift+S</kbd><span>open settings menu</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+T</kbd><span>toggle hud on/off</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+K/L</kbd><span>switch to previous / next layout</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+G</kbd><span>flip analysis group page</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+P</kbd><span>re-centre VR panel</span></div>
-        <div class="hotkey-row"><kbd>Arrow-keys</kbd><span>move a highlighted widget</span></div>
-        <div class="hotkey-row"><kbd>Shift+Arrow-keys</kbd><span>move a highlighted widget by 1px</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Arrow-Up/Down</kbd><span>change widget size</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+W</kbd><span>flip cheat sheet page</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+O</kbd><span>cycle global background opacity</span></div>
-        <div class="hotkey-row"><kbd>O + Left-Click</kbd><span>change single widget opacity</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+X</kbd><span>reset all widgets</span></div>
-        <div class="hotkey-row"><kbd>X + Left-Click</kbd><span>reset single widget</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+Left-Click</kbd><span>disable a widget</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+R</kbd><span>reload the overlay</span></div>
-        <div class="hotkey-row"><kbd>Ctrl+Shift+M</kbd><span>toggle edit mode (alternative)</span></div>
-        <!-- <div class="hotkey-row"><kbd>Ctrl+Shift+H</kbd><span>backup toggle for edit mode</span></div> -->
+      <div class="hotkey-groups">
+        <div v-for="col in [1, 2]" :key="col" class="hotkey-column">
+          <div v-for="g in hotkeyGroups.filter(g => g.column === col)" :key="g.title" class="hotkey-group">
+            <h3>{{ g.title }} <span v-if="g.note" class="hotkey-note">{{ g.note }}</span></h3>
+            <div class="hotkey-list">
+              <div v-for="(h, i) in g.items" :key="i" class="hotkey-row">
+                <KeyCombo :keys="h.keys" />
+                <span>{{ h.action }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <!-- <p style="margin-top:1rem; color: var(--text-muted); font-size:0.88rem;">
-        Tip: assign Raceroom keybind <em>"move & resize hud elements"</em> to
-        <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">M</kbd>
-        and <em>"reset hud elements"</em> to
-        <kbd style="font-family:monospace;background:var(--bg-raised);border:1px solid var(--border);border-radius:4px;padding:0.1rem 0.4rem;">X</kbd>
-        for quickest access
-      </p> -->
     </section>
 
     <!-- Abbreviations -->

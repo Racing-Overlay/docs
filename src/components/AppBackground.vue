@@ -1,7 +1,8 @@
 <script setup lang="ts">
 const baseUrl = import.meta.env.BASE_URL
 // drop your file in public/images/bg/ and update the name here
-const bgImage = `${baseUrl}images/bg/cardan.jpg`
+// const bgImage = `${baseUrl}images/bg/cardan.jpg`
+const bgImage = `${baseUrl}images/bg/metallic-shine.jpg`
 </script>
 
 <template>
@@ -24,12 +25,12 @@ const bgImage = `${baseUrl}images/bg/cardan.jpg`
   inset: 0;
   background-size: cover;
   background-position: center;
-  filter: blur(var(--bg-blur, 8px));
+  /* filter: blur(var(--bg-blur, 8px)); */
 }
 
 .app-background__scrim {
   position: absolute;
   inset: 0;
-  background: var(--bg-scrim, color-mix(in srgb, var(--bg) 78%, transparent));
+  background: var(--bg-scrim, color-mix(in srgb, var(--bg) 1%, transparent));
 }
 </style>
