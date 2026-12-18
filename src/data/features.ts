@@ -38,20 +38,24 @@ export const features: Feature[] = [
   {
     id: 'records',
     title: 'All-time personal bests',
-    text: 'Your all-time best lap and sector times for every car and track, kept across sessions and shown next to the session bests.',
+    text: 'Your all-time best lap and sector times for every car and track, kept across sessions and fed into delta and fuel widgets.',
     widgetIds: ['best-lap', 'sectors'],
   },
   {
     id: 'rating',
     title: 'Ranked rating prediction',
-    text: 'Live rating gain or loss for your current position, plus the break-even position, right in the relative.',
-    widgetIds: ['relative'],
+    text: 'Live rating gain or loss for your current position, plus the break-even position, in the Relative and the Position Bar.',
+    widgetIds: ['relative', 'position-bar'],
+    media: ['/images/features/rating-pred.png'],
+    pro: false, // the Position Bar is Pro, the prediction itself isn't
+    isNew: true,
   },
   {
     id: 'pressure',
     title: 'Tyre pressure recommendation',
     text: 'Once temperatures settle, Tyre Analysis tells you how many kPa to add or remove per tyre for an even tread.',
     widgetIds: ['tyre-analysis'],
+    media: ['/images/features/pressure-advice.gif'],
     pro: true,
   },
   {
@@ -63,7 +67,7 @@ export const features: Feature[] = [
   {
     id: 'performance',
     title: 'Game performance monitor',
-    text: "The game's fps, frame time, 1% / 0.1% lows, stutters and the overlay's own cost per frame. One less tool running.",
+    text: "The game's fps, frame time, 1% / 0.1% lows, stutters and the overlay's own cost per frame. One less extra tool running.",
     widgetIds: ['fps'],
     media: ['/images/features/fps_stacked.png'],
   },
@@ -78,7 +82,15 @@ export const features: Feature[] = [
     id: 'twitch',
     title: 'Twitch chat',
     text: 'Your stream chat inside the game, read-only and without a login. One less overlay for streamers.',
+    widgetIds: ['twitch'],
     isNew: true,
+  },
+  {
+    id: 'layout-editing',
+    title: 'Layout Editing',
+    text: 'On-screen settings menu for easy in-game editing of your unlimited cusom layouts, including widget snap, alignment helpers, arrow key fine adjustment and more.',
+    widgetIds: ['settings-menu'],
+    media: ['/images/features/widget-snap.gif'],
   },
 ]
 

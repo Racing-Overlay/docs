@@ -5,7 +5,7 @@
   --bg-card: #242424;
   --bg-raised: #232323;
   --text: #e8e8e8;
-  --text-muted: #c3c3c3;
+  --text-muted: #d2d2d2;
   --accent: #ffcc00;
   --accent-dim: rgba(255, 204, 0, 0.15);
   --purple: #be00be;
@@ -138,7 +138,7 @@ a.badge:hover { filter: brightness(1.2); text-decoration: none; }
   background: var(--bg-raised); border: 1px solid #3a3a3a;
   border-bottom-width: 2px;
   border-radius: 4px; padding: 0.05rem 0.45rem;
-  white-space: nowrap; color: var(--accent);
+  white-space: nowrap; color: var(--text);
 }
 
 /* ── Hotkeys ── */
@@ -224,7 +224,7 @@ a.badge:hover { filter: brightness(1.2); text-decoration: none; }
 
 .widget-card {
   background: var(--bg-card);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.25rem 1.5rem;
 }
@@ -292,7 +292,7 @@ a.badge:hover { filter: brightness(1.2); text-decoration: none; }
 /* ── Abbrev table ── */
 .abbrev-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .abbrev-table td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--border); }
-.abbrev-table td:first-child { color: var(--accent); font-weight: 700; width: 80px; }
+.abbrev-table td:first-child { color: var(--text); font-weight: 700; width: 80px; }
 
 /* ── Footer ── */
 footer {

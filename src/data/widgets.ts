@@ -170,8 +170,8 @@ export const widgets: Widget[] = [
     'shows pit speed limit on pit request',
     'disappears once mandatory stop served',
   ]},
-  { id: 'position-bar', name: 'Position Bar', category: 'racing', pro: true, preview: '/images/widgets/positionbar.png', bullets: [
-    'gap to and other info about drivers directly ahead of and behind you',
+  { id: 'position-bar', name: 'Position Bar', category: 'racing', tallPreview: true, pro: true, preview: '/images/widgets/positionbar.png', bullets: [
+    'gap to, lap times, rat/rep and rep prediction and more about 4 drivers ahead of and 4 drivers behind you',
     'optional layout for relative table',
     'disabled by default, enable in settings menu - racing tab',
   ]},
@@ -240,8 +240,8 @@ export const widgets: Widget[] = [
   { id: 'start-lights', name: 'Start Lights', category: 'racing', video: '/images/widgets/start_lights.mp4',
     preview: '/images/widgets/start_lights.png', bullets: [
       'LED panel with start procedure info',
-      'Supports rolling starts',
-      'Reaction time for standings starts',
+      'supports rolling starts',
+      'reaction time for standings starts',
     ]},
   { id: 'steering', name: 'Steering Wheel', category: 'utility', video: '/images/widgets/steering.webm', preview: '/images/widgets/steering.png', bullets: [
     'visualisation of steering inputs',
@@ -253,6 +253,11 @@ export const widgets: Widget[] = [
   { id: 'track-map', name: 'Track Map', category: 'racing', preview: '/images/widgets/track_map.png', bullets: [
     'per-driver position info on an accurate track layout map',
     '<span class="tag-pro">Pro</span> multiclass support',
+  ]},
+  { id: 'twitch', name: 'Twitch Chat', category: 'utility', tallPreview: true, preview: '/images/widgets/twitch.png', bullets: [
+    'for content creators:',
+    'casting your live channel chat to this widget',
+    'exclusion handling and audio notification settings',
   ]},
   { id: 'tyre-analysis', name: 'Tyre Analysis', category: 'telemetry', pro: true, preview: '/images/widgets/tyre_analysis.png', bullets: [
     'per tyre:<br>- compound + (stint length) + condition in %<br>- average wear rate' +

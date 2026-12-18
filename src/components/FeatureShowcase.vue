@@ -46,7 +46,7 @@ onUnmounted(() => observer?.disconnect())
 <template>
   <section id="features" ref="root" class="section">
     <h2 class="section-title">Unique Features</h2>
-    <p class="intro">Things you won't find in other RaceRoom HUDs.</p>
+    <!-- <p class="intro">Things you won't find in other RaceRoom HUDs.</p> -->
 
     <div class="feature-grid">
       <article

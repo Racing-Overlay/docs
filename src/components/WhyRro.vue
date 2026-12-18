@@ -25,9 +25,10 @@ function costLabel(fps: number) {
         <h3>Inside the frame, not on top of it</h3>
         <p>
           Other RaceRoom overlays either float in a separate transparent window above the game,
-          or run as a WebHUD: web pages rendered by an embedded browser (CEF) with everything a
-          browser brings along. RRO draws its widgets directly into the game's own frame.
+          or run as a WebHUD: web pages rendered by an embedded browser (CEF) with all the bloat and performance drain a
+          browser brings along.
         </p>
+        <p>RRO draws its widgets directly into the game's own frame.</p>
         <ul class="pillar-points">
           <li>no browser engine, no extra window, no compositor in between</li>
           <li>updates every frame, in sync with the game</li>
@@ -109,13 +110,12 @@ function costLabel(fps: number) {
   color: var(--text-muted); font-size: 0.88rem;
 }
 .pillar-points li { margin-bottom: 0.2rem; }
-.pillar-points li::marker { color: var(--accent); }
+.pillar-points li::marker { color: var(--text-muted); }
 
 .pillar--wide {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: 1.5rem;
-  border-color: var(--accent);
   margin-bottom: 1rem;
 }
 .pillar-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -135,8 +135,8 @@ function costLabel(fps: number) {
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s;
 }
-.perf-bar:hover { border-color: var(--accent); color: var(--text); }
-.perf-bar.active { border-color: var(--accent); color: var(--text); }
+.perf-bar:hover { border-color: #555; color: var(--text); }
+.perf-bar.active { border-color: #777; background: var(--bg-card); color: var(--text); }
 .perf-track { height: 6px; background: #111; border-radius: 3px; overflow: hidden; }
 .perf-fill { display: block; height: 100%; background: #666; border-radius: 3px; }
 .perf-bar.ours .perf-fill { background: var(--accent); }
@@ -152,7 +152,7 @@ function costLabel(fps: number) {
   overflow: hidden;
 }
 .perf-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.perf-caption { margin-top: 0.4rem; font-size: 0.72rem; color: var(--text-muted); opacity: 0.8; }
+.perf-caption { margin-top: 0.4rem; font-size: 0.72rem; color: var(--text-muted); }
 
 .crossfade-enter-active, .crossfade-leave-active { transition: opacity 0.35s ease; }
 .crossfade-enter-from, .crossfade-leave-to { opacity: 0; }
