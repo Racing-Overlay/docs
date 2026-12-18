@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { perfShots, compatibility } from '../data/features'
 
 const baseUrl = import.meta.env.BASE_URL
@@ -8,6 +8,32 @@ const srcFor = (file: string) => baseUrl + file.replace(/^\//, '')
 const baseline = Math.max(...perfShots.map(s => s.fps))
 const activeId = ref(perfShots[perfShots.length - 1]?.id ?? '')
 const activeShot = computed(() => perfShots.find(s => s.id === activeId.value))
+
+// enlarged view: full-size screenshots, switchable with the bars or the arrow keys
+const zoomOpen = ref(false)
+function openZoom() {
+  zoomOpen.value = true
+  document.body.style.overflow = 'hidden'
+  // warm the cache so switching shots in the enlarged view doesn't wait on a 4 MB download
+  perfShots.forEach(s => { new Image().src = srcFor(s.file) })
+}
+function closeZoom() {
+  zoomOpen.value = false
+  document.body.style.overflow = ''
+}
+function step(dir: number) {
+  const i = perfShots.findIndex(s => s.id === activeId.value)
+  const next = perfShots[(i + dir + perfShots.length) % perfShots.length]
+  if (next) activeId.value = next.id
+}
+function onKey(e: KeyboardEvent) {
+  if (!zoomOpen.value) return
+  if (e.key === 'Escape') closeZoom()
+  else if (e.key === 'ArrowRight') step(1)
+  else if (e.key === 'ArrowLeft') step(-1)
+}
+onMounted(() => window.addEventListener('keydown', onKey))
+onUnmounted(() => window.removeEventListener('keydown', onKey))
 
 function costLabel(fps: number) {
   if (fps >= baseline) return 'baseline'
@@ -24,7 +50,7 @@ function costLabel(fps: number) {
       <div class="pillar-text">
         <h3>Inside the frame, not on top of it</h3>
         <p>
-          Other RaceRoom overlays either float in a separate transparent window above the game,
+          Other RaceRoom overlays either float in a second transparent window above the game,
           or run as a WebHUD: web pages rendered by an embedded browser (CEF) with all the bloat and performance drain a
           browser brings along.
         </p>
@@ -55,17 +81,19 @@ function costLabel(fps: number) {
             <span class="perf-cost">{{ costLabel(s.fps) }}</span>
           </button>
         </div>
-        <div class="perf-shot">
+        <button type="button" class="perf-shot" aria-label="Enlarge screenshot" @click="openZoom">
           <Transition name="crossfade">
             <img
               v-if="activeShot"
               :key="activeShot.id"
-              :src="srcFor(activeShot.file)"
+              :src="srcFor(activeShot.preview)"
               :alt="`${activeShot.label}: ${activeShot.fps} fps`"
             />
           </Transition>
-        </div>
-        <p class="perf-caption">same spot, same scene, GPU-bound; fps from an external counter (top left)</p>
+          <span class="perf-zoom-hint">click to enlarge</span>
+        </button>
+        <p class="perf-caption">same PC, same spot, same conditions, GPU-bound;</p>
+        <p class="perf-caption">metrics from Afterburner RTSS (top left)</p>
       </div>
     </div>
 
@@ -73,8 +101,9 @@ function costLabel(fps: number) {
       <!-- Pillar 2: VR -->
       <div class="pillar">
         <h3>Proper VR</h3>
+        <p>Not a mirrored desktop, not a pinned website:</p>
         <p>
-          Not a mirrored desktop: in VR the overlay becomes its own panel, anchored in the cockpit
+          In VR the overlay becomes its own panel, anchored in the cockpit
           and independent of the in-game HUD.
         </p>
         <ul class="pillar-points">
@@ -93,6 +122,32 @@ function costLabel(fps: number) {
         </div>
       </div>
     </div>
+
+    <Teleport to="body">
+      <Transition name="crossfade">
+        <div v-if="zoomOpen" class="zoom-backdrop" @click="closeZoom">
+          <button type="button" class="zoom-close" aria-label="Close" @click.stop="closeZoom">×</button>
+          <div class="zoom-stage" @click.stop>
+            <img v-if="activeShot" :src="srcFor(activeShot.file)" :alt="`${activeShot.label}: ${activeShot.fps} fps`" />
+          </div>
+          <div class="zoom-tabs" @click.stop>
+            <button
+              v-for="s in perfShots"
+              :key="s.id"
+              type="button"
+              class="perf-bar zoom-tab"
+              :class="{ active: s.id === activeId, ours: s.id === 'rro' }"
+              @click="activeId = s.id"
+            >
+              <span class="perf-label">{{ s.label }}</span>
+              <span class="perf-fps">{{ s.fps }} fps</span>
+              <span class="perf-cost">{{ costLabel(s.fps) }}</span>
+            </button>
+          </div>
+          <p class="zoom-hint">← / → to switch, Esc to close</p>
+        </div>
+      </Transition>
+    </Teleport>
   </section>
 </template>
 
@@ -151,7 +206,42 @@ function costLabel(fps: number) {
   border-radius: var(--radius);
   overflow: hidden;
 }
-.perf-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.perf-shot {
+  display: block; width: 100%; padding: 0; border: 1px solid var(--border);
+  cursor: zoom-in;
+}
+.perf-shot:hover { border-color: #555; }
+.perf-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.perf-zoom-hint {
+  position: absolute; right: 0.5rem; bottom: 0.5rem;
+  font-family: inherit; font-size: 0.7rem; color: var(--text);
+  background: rgba(0, 0, 0, 0.7); border-radius: var(--radius);
+  padding: 0.1rem 0.45rem;
+  opacity: 0; transition: opacity 0.15s;
+}
+.perf-shot:hover .perf-zoom-hint, .perf-shot:focus-visible .perf-zoom-hint { opacity: 1; }
+@media (hover: none) { .perf-zoom-hint { opacity: 1; } } /* touch screens never hover */
+
+/* enlarged view */
+.zoom-backdrop {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.75rem; padding: 1.5rem;
+  cursor: zoom-out;
+}
+.zoom-stage { min-height: 0; flex: 0 1 auto; display: flex; cursor: default; }
+.zoom-stage img { max-width: 100%; max-height: calc(100vh - 9rem); object-fit: contain; border-radius: var(--radius); }
+.zoom-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; cursor: default; }
+.zoom-tab { grid-template-columns: auto auto auto; gap: 0.75rem; }
+.zoom-hint { font-size: 0.72rem; color: var(--text-muted); }
+.zoom-close {
+  position: fixed; top: 1.25rem; right: 1.5rem; z-index: 1001;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+  font-size: 1.2rem; line-height: 1; cursor: pointer;
+}
+.zoom-close:hover { border-color: var(--accent); color: var(--accent); }
 .perf-caption { margin-top: 0.4rem; font-size: 0.72rem; color: var(--text-muted); }
 
 .crossfade-enter-active, .crossfade-leave-active { transition: opacity 0.35s ease; }

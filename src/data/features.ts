@@ -2,14 +2,17 @@ export interface PerfShot {
   id: string
   label: string
   fps: number
+  /** full-size screenshot, loaded only in the enlarged view */
   file: string
+  /** small copy for the inline preview */
+  preview: string
 }
 
 /** Same spot, same scene, frame rate read by an external counter (top left of each shot). */
 export const perfShots: PerfShot[] = [
-  { id: 'none', label: 'No HUD', fps: 310, file: '/images/features/perf_no_hud.webp' },
-  { id: 'ingame', label: 'In-game HUD', fps: 257, file: '/images/features/perf_ingame_hud.webp' },
-  { id: 'rro', label: 'RRO, all widgets', fps: 307, file: '/images/features/perf_rro_hud.webp' },
+  { id: 'none', label: 'No HUD', fps: 278, file: '/images/features/perf_no_hud.png', preview: '/images/features/perf_no_hud.webp' },
+  { id: 'ingame', label: 'In-game HUD', fps: 246, file: '/images/features/perf_ingame_hud.png', preview: '/images/features/perf_ingame_hud.webp' },
+  { id: 'rro', label: 'RRO, all widgets', fps: 276, file: '/images/features/perf_rro_hud.png', preview: '/images/features/perf_rro_hud.webp' },
 ]
 
 export const compatibility: string[] = [
@@ -25,6 +28,7 @@ export const compatibility: string[] = [
 export interface Feature {
   id: string
   title: string
+  /** rendered as HTML, so inline markup like <kbd class="kbd">Ctrl+Shift+G</kbd> works */
   text: string
   /** widgets the card links to; their videos/previews are shown unless `media` is set */
   widgetIds?: string[]
@@ -63,6 +67,12 @@ export const features: Feature[] = [
     title: 'Ranked race schedule',
     text: 'Upcoming ranked sprint, feature and weekly races with signups and notifications, without leaving the car.',
     widgetIds: ['schedule'],
+  },
+  {
+    id: 'multipage',
+    title: 'Multi-page Widget',
+    text: 'Bundle widgets into one flipable element. Flip with <kbd class="kbd">Ctrl+Shift+G</kbd>',
+    widgetIds: ['analysis-group'],
   },
   {
     id: 'performance',

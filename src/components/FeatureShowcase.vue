@@ -68,7 +68,8 @@ onUnmounted(() => observer?.disconnect())
             <span v-if="c.pro" class="tag-pro">Pro</span>
             <span v-if="c.isNew" class="tag-new">New</span>
           </div>
-          <p>{{ c.text }}</p>
+          <!-- text is our own static data, so HTML (e.g. <kbd class="kbd">) is allowed -->
+          <p v-html="c.text" />
           <div v-if="c.linked.length" class="feature-links">
             <button
               v-for="w in c.linked"

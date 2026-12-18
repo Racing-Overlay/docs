@@ -171,7 +171,7 @@ export const widgets: Widget[] = [
     'disappears once mandatory stop served',
   ]},
   { id: 'position-bar', name: 'Position Bar', category: 'racing', tallPreview: true, pro: true, preview: '/images/widgets/positionbar.png', bullets: [
-    'gap to, lap times, rat/rep and rep prediction and more about 4 drivers ahead of and 4 drivers behind you',
+    'gap to, lap times, rat/rep and more about drivers ahead of and behind you',
     'optional layout for relative table',
     'disabled by default, enable in settings menu - racing tab',
   ]},

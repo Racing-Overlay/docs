@@ -80,9 +80,7 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
       <a href="#abbreviations">Abbreviations</a>
     </div>
     <div class="nav-download">
-      <span class="badges-label">Download:</span>
-      <a href="https://www.overtake.gg/downloads/racing-overlay.83941/" target="_blank" rel="noopener noreferrer" class="badge badge-free">Free</a>
-      <a href="https://ko-fi.com/racingoverlay" target="_blank" rel="noopener noreferrer" class="badge badge-pro">Pro</a>
+      <a href="https://www.overtake.gg/downloads/racing-overlay.83941/" target="_blank" rel="noopener noreferrer" class="btn-download">Download</a>
     </div>
   </nav>
 
@@ -300,6 +298,6 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
   </div>
 
   <footer>
-    <p>© 2026 CG — Racing Overlay</p>
+    <p>© 2026 Racing Overlay</p>
   </footer>
 </template>
