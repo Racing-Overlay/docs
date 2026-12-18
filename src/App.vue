@@ -92,11 +92,11 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
 
     <!-- Features -->
     <section id="features" class="section">
-      <h2 class="section-title">Unique Features</h2>
-      <p>VR support (DXVK only)</p>
+      <h2 class="section-title">Compatibility</h2>
       <p>supreme performance, zero latency</p>
       <p>lower footprint than any other hud (including in-game)</p>
-      <p>supports ultrawide, triple screen, fullscreen</p>
+      <p>VR support (DXVK only)</p>
+      <p>works on ultrawide, triple screen, fullscreen</p>
       <p>highly accurate, runs at your game fps</p>
       <p>per-widget metric-imperial choice</p>
       <p>unlimited custom layouts</p>
@@ -105,11 +105,15 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
 
     <!-- tracking -->
     <section id="tracking" class="section">
-      <h2 class="section-title">Data Tracking</h2>
-      <p>Data stored between sessions:</p>
-      <p>- all-time best lap times</p>
-      <p>- all-time best sector times</p>
-      <p>- fuel and virtual energy usage</p>
+      <h2 class="section-title">Unique Features</h2>
+      <p>Records all-time best lap and sector times, feeds delta and fuel calculator</p>
+      <p>Live rating gain/loss prediction and break even position in ranked races</p>
+      <p>Optimal tyre pressure recommendation</p>
+      <p>Upcoming ranked races schedule, including signups and notification</p>
+      <p>gpu performance incl. the game's fps, frametime and more, reduce extra overlays</p>
+      <p>Integrate your Twitch chat, reduce extra overlays</p>
+      <p>accurate tire spin/lock and slip angle display</p>
+      <p>fuel calculator, suspension analysis, input graph and many more..</p>
     </section>
 
     <!-- Usage -->
@@ -282,6 +286,9 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
         <div class="hotkey-row"><kbd>Ctrl+Shift+K/L</kbd><span>switch to previous / next layout</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+G</kbd><span>flip analysis group page</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+P</kbd><span>re-centre VR panel</span></div>
+        <div class="hotkey-row"><kbd>Arrow-keys</kbd><span>move a highlighted widget</span></div>
+        <div class="hotkey-row"><kbd>Shift+Arrow-keys</kbd><span>move a highlighted widget by 1px</span></div>
+        <div class="hotkey-row"><kbd>Ctrl+Arrow-Up/Down</kbd><span>change widget size</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+W</kbd><span>flip cheat sheet page</span></div>
         <div class="hotkey-row"><kbd>Ctrl+Shift+O</kbd><span>cycle global background opacity</span></div>
         <div class="hotkey-row"><kbd>O + Left-Click</kbd><span>change single widget opacity</span></div>

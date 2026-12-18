@@ -191,7 +191,7 @@ export const widgets: Widget[] = [
     'gaps to the six drivers closest to you',
     'columns: overall position, name, pending penalty, rat/rep, delta',
     'lapped status: blue = ahead, red = behind',
-    'in mp: rating and reputation',
+    'in mp: rating and reputation, predicted rating gain/loss and break even position',
     '<span class="tag-pro">Pro</span> driver class colour',
   ]},
   { id: 'rpm', name: 'RPM', video: '/images/widgets/rpm.mp4', preview: '/images/widgets/rpm.png', bullets: [

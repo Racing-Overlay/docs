@@ -8,26 +8,26 @@ export interface ChangelogEntry {
 // Ordered list, newest entry has to be on top
 export const changelog: ChangelogEntry[] = [
   {
-    version: '5.0.0', label: '5.0.0', pro: false,
+    version: '5.1.0', label: '5.1.0', pro: false,
     sections: [
       { heading: '', items: [
         '<strong>Linux</strong>' +
           '<br>- added Linux support' +
           '<br>- see <a href="#linux">Linux section</a> or readme file for install guide',
+        '<strong>relative widget</strong>' +
+          '<br>- added break even position and predicted points gain/loss for ranked races',
         '<strong>position bar</strong> <span class="tag-pro">Pro</span>' +
           '<br>- added a relative position bar' +
-          '<br>- gap to and other info about drivers directly ahead of and behind you',
+          '<br>- gap to, lap times, rat/rep and more about drivers ahead of and behind you',
+        '<strong>Twitch</strong>' +
+          '<br>- added an optional widget that shows your Twitch chat',
         '<strong>VR</strong>' +
           '<br>- improved curved hud rendering',
-        '<strong>ranked schedule</strong>' +
-          '<br>- improved reliability',
         '<strong>analysis group</strong>' +
           '<br>- added resizing for multipage widget',
-        '<strong>settings menu</strong>' +
-          '<br>- added a master volume slider',
         '<strong>various</strong>' +
-          '<br>- prepared for upcoming content releases' +
-          '<br>- various improvements and optimisations',
+          '<br>- added a master volume slider' +
+          '<br>- added arrow-key resizing hotkey (Ctrl+ArrowUp=bigger, Ctrl+ArrowDown=smaller)',
       ]},
     ],
   },
