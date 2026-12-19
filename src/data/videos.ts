@@ -4,6 +4,6 @@ export interface VideoPreview {
 }
 
 export const videoPreviews: VideoPreview[] = [
-  { id: 'uyTrb9ucBzk', title: '3.0.1 Preview' },
-  { id: 'y3-79ijT0xY', title: '4.0.0 VR Demo' },
+  { id: 'WgQgSyi5yH8', title: 'Leaderboard Mode' },
+  { id: 'y3-79ijT0xY', title: 'VR Demo' },
 ]

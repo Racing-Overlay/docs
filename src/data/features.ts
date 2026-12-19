@@ -71,7 +71,7 @@ export const features: Feature[] = [
   {
     id: 'multipage',
     title: 'Multi-page Widget',
-    text: 'Bundle widgets into one flipable element. Flip with <kbd class="kbd">Ctrl+Shift+G</kbd>',
+    text: 'Bundle widgets into one flipable element. <br>Flip with <kbd class="kbd">Ctrl+Shift+G</kbd>',
     widgetIds: ['analysis-group'],
   },
   {
@@ -98,7 +98,7 @@ export const features: Feature[] = [
   {
     id: 'layout-editing',
     title: 'Layout Editing',
-    text: 'On-screen settings menu for easy in-game editing of your unlimited cusom layouts, including widget snap, alignment helpers, arrow key fine adjustment and more.',
+    text: 'On-screen settings menu for easy in-game editing of your unlimited custom layouts, including widget snap, alignment helpers, arrow key fine adjustment and more.',
     widgetIds: ['settings-menu'],
     media: ['/images/features/widget-snap.gif'],
   },

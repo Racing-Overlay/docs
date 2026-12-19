@@ -34,7 +34,7 @@ export const hotkeyGroups: HotkeyGroup[] = [
       { keys: ['Right-drag'], action: 'resize a widget' },
       { keys: ['Arrow keys'], action: 'move the selected widget (click to select)' },
       { keys: ['Shift', 'Arrow keys'], action: 'move it by 1px' },
-      { keys: ['Ctrl', '↑ / ↓'], action: 'resize the selected widget' },
+      { keys: ['Ctrl', 'Arrow ↑/↓'], action: 'resize the selected widget' },
       { keys: ['O', 'Left-click'], action: 'change single widget opacity' },
       { keys: ['Ctrl', 'Shift', 'O'], action: 'cycle global opacity' },
       { keys: ['X', 'Left-click'], action: 'reset single widget' },

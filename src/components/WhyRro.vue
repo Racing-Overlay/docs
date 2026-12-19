@@ -58,7 +58,7 @@ function costLabel(fps: number) {
         <ul class="pillar-points">
           <li>no browser engine, no extra window, no compositor in between</li>
           <li>updates every frame, in sync with the game</li>
-          <li>works in fullscreen and appears in screenshots and recordings</li>
+          <li>works natively in fullscreen, triples, VR,<br>shows in screenshots and recordings</li>
           <li>lighter than the in-game HUD itself</li>
         </ul>
       </div>

@@ -75,6 +75,7 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
       <a href="#linux">Linux</a>
       <a href="#settings">Settings</a>
       <a href="#widgets">Widgets</a>
+      <a href="#gallery">Gallery</a>
       <a href="#changelog">Changelog</a>
       <a href="#hotkeys">Hotkeys</a>
       <a href="#abbreviations">Abbreviations</a>
@@ -91,9 +92,6 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
       <p class="tagline">Raceroom companion hud, adding in-depth data and live analysis</p>
       <p class="tagline">ultimate performance, highly customisable</p>
     </section>
-
-    <!-- Preview Gallery -->
-    <PreviewGallery />
 
     <!-- Preview Videos -->
     <VideoGallery />
@@ -221,6 +219,12 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
           <div v-else class="widget-preview-empty">no preview available</div>
         </div>
       </div>
+    </section>
+
+    <!-- Preview Gallery -->
+    <section id="gallery" class="section">
+      <h2 class="section-title">Gallery</h2>
+      <PreviewGallery />
     </section>
 
     <!-- Changelog -->
