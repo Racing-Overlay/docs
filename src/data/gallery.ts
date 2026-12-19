@@ -6,6 +6,7 @@ export interface GalleryImage {
 
 export const galleryImages: GalleryImage[] = [
   { file: '/images/previews/nuerb-m4-border.png', alt: 'Ranked Race Nuerburgring M4' },
+  { file: '/images/previews/nuerb-ranked.png', alt: 'Ranked Race Nuerburgring M4' },
   { file: '/images/previews/brands-dpi.png', alt: 'Brands Hatch Mazda DPi' },
   { file: '/images/previews/lb-mode.png', alt: 'Leaderboard Mode' },
   { file: '/images/previews/portimao_offtrack_dtpen.webp', alt: 'Portimao Silhouette' },
