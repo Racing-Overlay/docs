@@ -7,6 +7,8 @@ import PreviewGallery from './components/PreviewGallery.vue'
 import VideoGallery from './components/VideoGallery.vue'
 import WhyRro from './components/WhyRro.vue'
 import FeatureShowcase from './components/FeatureShowcase.vue'
+import SupportersSection from './components/SupportersSection.vue'
+import { supporters } from './data/supporters'
 import KeyCombo from './components/KeyCombo.vue'
 import { hotkeyGroups } from './data/hotkeys'
 
@@ -79,6 +81,7 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
       <a href="#changelog">Changelog</a>
       <a href="#hotkeys">Hotkeys</a>
       <a href="#abbreviations">Abbreviations</a>
+      <a v-if="supporters.length" href="#thanks">Thanks</a>
     </div>
     <div class="nav-download">
       <a href="https://www.overtake.gg/downloads/racing-overlay.83941/" target="_blank" rel="noopener noreferrer" class="btn-download">Download</a>
@@ -299,6 +302,9 @@ const settingsWidget = computed(() => widgets.find(w => w.id === 'settings-menu'
         </tbody>
       </table>
     </section>
+
+    <!-- Special thanks (hidden while src/data/supporters.ts is empty) -->
+    <SupportersSection />
   </div>
 
   <footer>
